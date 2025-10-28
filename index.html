@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Vanity MD - Premium Medical Spa Treatments</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5CF6',
+                        secondary: '#EC4899'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+        .hero-bg {
+            background-image: url('https://readdy.ai/api/search-image?query=Luxury%20medical%20spa%20interior%20with%20modern%20treatment%20rooms%2C%20soft%20ambient%20lighting%2C%20clean%20white%20and%20purple%20aesthetic%2C%20professional%20medical%20equipment%2C%20serene%20atmosphere%2C%20high-end%20wellness%20center%20design%20with%20elegant%20furniture%20and%20calming%20colors&width=1920&height=1080&seq=hero001&orientation=landscape');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        .testimonial-card {
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.5s ease-in-out;
+        }
+        .testimonial-card.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .booking-step {
+            display: none;
+        }
+        .booking-step.active {
+            display: block;
+        }
+        .time-slot {
+            transition: all 0.2s ease;
+        }
+        .time-slot:hover {
+            transform: translateY(-2px);
+        }
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-primary">YOUR LOGO</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-primary transition-colors">Home</a>
+                    <a href="#services" class="text-gray-700 hover:text-primary transition-colors">Services</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary transition-colors">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition-colors">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="bg-primary text-white px-6 py-2 !rounded-button hover:bg-purple-700 transition-colors whitespace-nowrap" onclick="showBookingModal()">
+                        Book Appointment
+                    </button>
+                    <button class="md:hidden w-8 h-8 flex items-center justify-center" onclick="toggleMobileMenu()">
+                        <i class="ri-menu-line text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mobile-menu fixed top-16 left-0 w-full h-screen bg-white z-40 md:hidden">
+            <nav class="flex flex-col p-6 space-y-4">
+                <a href="#home" class="text-gray-700 hover:text-primary transition-colors py-2">Home</a>
+                <a href="#services" class="text-gray-700 hover:text-primary transition-colors py-2">Services</a>
+                <a href="#about" class="text-gray-700 hover:text-primary transition-colors py-2">About</a>
+                <a href="#contact" class="text-gray-700 hover:text-primary transition-colors py-2">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero-bg relative min-h-screen flex items-center">
+            <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+            <div class="relative z-10 w-full">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-2xl">
+                        <h2 class="text-5xl md:text-6xl font-bold text-white mb-6">Transform Your Beauty Journey</h2>
+                        <p class="text-xl text-gray-200 mb-8">Experience premium medical spa treatments with cutting-edge technology and personalized care from licensed medical professionals.</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="bg-primary text-white px-8 py-4 !rounded-button hover:bg-purple-700 transition-colors text-lg whitespace-nowrap" onclick="showBookingModal()">
+                                Book Consultation
+                            </button>
+                            <button class="bg-white text-gray-900 px-8 py-4 !rounded-button hover:bg-gray-100 transition-colors text-lg whitespace-nowrap" onclick="scrollToServices()">
+                                View Services
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-4">Our Premium Services</h3>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Discover our comprehensive range of medical spa treatments designed to enhance your natural beauty and boost your confidence.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Professional%20botox%20injection%20treatment%20in%20luxury%20medical%20spa%2C%20clean%20white%20treatment%20room%2C%20medical%20professional%20administering%20injection%2C%20elegant%20and%20safe%20medical%20environment&width=400&height=300&seq=service001&orientation=landscape')"></div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-900 mb-2">Botox Treatments</h4>
+                            <p class="text-gray-600 mb-4">Smooth away fine lines and wrinkles with our expert Botox injections for a refreshed, youthful appearance.</p>
+                            <button class="text-primary hover:text-purple-700 font-medium">Learn More →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Dermal%20filler%20injection%20procedure%20in%20modern%20medical%20spa%2C%20professional%20treatment%20room%2C%20licensed%20practitioner%20performing%20facial%20enhancement%2C%20clean%20medical%20aesthetic&width=400&height=300&seq=service002&orientation=landscape')"></div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-900 mb-2">Dermal Fillers</h4>
+                            <p class="text-gray-600 mb-4">Restore volume and enhance facial contours with our premium dermal filler treatments.</p>
+                            <button class="text-primary hover:text-purple-700 font-medium">Learn More →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Advanced%20laser%20treatment%20device%20in%20luxury%20medical%20spa%2C%20modern%20laser%20equipment%2C%20professional%20treatment%20room%20with%20high-tech%20medical%20technology&width=400&height=300&seq=service003&orientation=landscape')"></div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-900 mb-2">Laser Treatments</h4>
+                            <p class="text-gray-600 mb-4">Advanced laser technology for skin resurfacing, hair removal, and pigmentation correction.</p>
+                            <button class="text-primary hover:text-purple-700 font-medium">Learn More →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Luxury%20facial%20treatment%20in%20premium%20medical%20spa%2C%20professional%20aesthetician%20performing%20facial%2C%20serene%20treatment%20room%20with%20elegant%20decor%20and%20professional%20equipment&width=400&height=300&seq=service004&orientation=landscape')"></div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-900 mb-2">Medical Facials</h4>
+                            <p class="text-gray-600 mb-4">Customized medical-grade facials to address specific skin concerns and maintain healthy skin.</p>
+                            <button class="text-primary hover:text-purple-700 font-medium">Learn More →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Body%20contouring%20treatment%20in%20modern%20medical%20spa%2C%20professional%20body%20sculpting%20equipment%2C%20clean%20treatment%20room%20with%20advanced%20medical%20technology&width=400&height=300&seq=service005&orientation=landscape')"></div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-900 mb-2">Body Contouring</h4>
+                            <p class="text-gray-600 mb-4">Non-invasive body sculpting treatments to help you achieve your desired silhouette.</p>
+                            <button class="text-primary hover:text-purple-700 font-medium">Learn More →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Chemical%20peel%20treatment%20in%20luxury%20medical%20spa%2C%20professional%20skin%20treatment%20procedure%2C%20clean%20medical%20environment%20with%20skincare%20products%20and%20equipment&width=400&height=300&seq=service006&orientation=landscape')"></div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-900 mb-2">Chemical Peels</h4>
+                            <p class="text-gray-600 mb-4">Professional chemical peels to improve skin texture, tone, and overall radiance.</p>
+                            <button class="text-primary hover:text-purple-700 font-medium">Learn More →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Microneedling%20treatment%20in%20professional%20medical%20spa%2C%20advanced%20skincare%20procedure%2C%20modern%20treatment%20room%20with%20medical-grade%20equipment&width=400&height=300&seq=service007&orientation=landscape')"></div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-900 mb-2">Microneedling</h4>
+                            <p class="text-gray-600 mb-4">Stimulate collagen production and improve skin texture with our advanced microneedling treatments.</p>
+                            <button class="text-primary hover:text-purple-700 font-medium">Learn More →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=IV%20therapy%20treatment%20in%20luxury%20medical%20spa%2C%20professional%20IV%20drip%20setup%2C%20comfortable%20treatment%20chair%20in%20elegant%20medical%20environment&width=400&height=300&seq=service008&orientation=landscape')"></div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold text-gray-900 mb-2">IV Therapy</h4>
+                            <p class="text-gray-600 mb-4">Boost your wellness from within with our customized IV vitamin and hydration therapies.</p>
+                            <button class="text-primary hover:text-purple-700 font-medium">Learn More →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-4">Why Choose Project Vanity MD</h3>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Experience the difference of premium medical spa treatments with our commitment to excellence and personalized care.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="ri-user-star-line text-2xl text-white"></i>
+                        </div>
+                        <h4 class="text-2xl font-semibold text-gray-900 mb-4">Licensed Medical Professionals</h4>
+                        <p class="text-gray-600">Our team consists of board-certified physicians and licensed medical professionals with extensive experience in aesthetic medicine and cosmetic treatments.</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="ri-microscope-line text-2xl text-white"></i>
+                        </div>
+                        <h4 class="text-2xl font-semibold text-gray-900 mb-4">State-of-the-Art Technology</h4>
+                        <p class="text-gray-600">We invest in the latest FDA-approved equipment and cutting-edge technology to ensure safe, effective, and comfortable treatments for all our clients.</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="ri-heart-pulse-line text-2xl text-white"></i>
+                        </div>
+                        <h4 class="text-2xl font-semibold text-gray-900 mb-4">Personalized Treatment Plans</h4>
+                        <p class="text-gray-600">Every client receives a customized treatment plan tailored to their unique needs, goals, and skin type for optimal results and satisfaction.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-4">What Our Clients Say</h3>
+                    <p class="text-xl text-gray-600">Real experiences from our satisfied clients who have transformed their beauty journey with us.</p>
+                </div>
+                
+                <div class="relative max-w-4xl mx-auto">
+                    <div class="testimonial-carousel">
+                        <div class="testimonial-card active bg-gray-50 rounded-2xl p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white font-semibold text-xl mr-4">
+                                    SM
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-900">Sarah Mitchell</h5>
+                                    <p class="text-gray-600">Botox & Dermal Fillers</p>
+                                    <div class="flex text-yellow-400 mt-1">
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg italic">"The team at Project Vanity MD is absolutely incredible. Dr. Johnson took the time to understand exactly what I wanted and the results exceeded my expectations. The facility is pristine and the staff makes you feel so comfortable throughout the entire process."</p>
+                        </div>
+                        
+                        <div class="testimonial-card bg-gray-50 rounded-2xl p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center text-white font-semibold text-xl mr-4">
+                                    JR
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-900">Jennifer Rodriguez</h5>
+                                    <p class="text-gray-600">Laser Treatment & Chemical Peel</p>
+                                    <div class="flex text-yellow-400 mt-1">
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg italic">"I've been coming to Project Vanity MD for over a year now and I couldn't be happier with the results. My skin has never looked better! The laser treatments have completely transformed my complexion and the chemical peels keep my skin glowing."</p>
+                        </div>
+                        
+                        <div class="testimonial-card bg-gray-50 rounded-2xl p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white font-semibold text-xl mr-4">
+                                    MC
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-900">Michael Chen</h5>
+                                    <p class="text-gray-600">Body Contouring & IV Therapy</p>
+                                    <div class="flex text-yellow-400 mt-1">
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                        <i class="ri-star-fill"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg italic">"As a busy professional, I appreciate how efficient and professional the entire team is. The body contouring treatments have helped me achieve results I couldn't get from diet and exercise alone. Highly recommend!"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center mt-8 space-x-2">
+                        <button class="testimonial-dot w-3 h-3 rounded-full bg-primary" onclick="showTestimonial(0)"></button>
+                        <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300" onclick="showTestimonial(1)"></button>
+                        <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300" onclick="showTestimonial(2)"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-primary">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h3 class="text-4xl font-bold text-white mb-4">Ready to Transform Your Beauty Journey?</h3>
+                <p class="text-xl text-purple-100 mb-8 max-w-2xl mx-auto">Book your consultation today and discover how our premium medical spa treatments can help you look and feel your best.</p>
+                <button class="bg-white text-primary px-8 py-4 !rounded-button hover:bg-gray-100 transition-colors text-lg font-semibold whitespace-nowrap" onclick="showBookingModal()">
+                    Schedule Your Consultation
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <h4 class=" text-primary mb-4">YOUR LOGO</h4>
+                    <p class="text-gray-300 mb-6 max-w-md">Your premier destination for advanced medical spa treatments. Experience the perfect blend of medical expertise and luxury wellness.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                            <i class="ri-instagram-line"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                            <i class="ri-twitter-line"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="text-lg font-semibold mb-4">Contact Info</h5>
+                    <div class="space-y-3 text-gray-300">
+                        <div class="flex items-center">
+                            <i class="ri-map-pin-line mr-3"></i>
+                            <span>123 Wellness Boulevard<br>Beverly Hills, CA 90210</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-phone-line mr-3"></i>
+                            <span>(555) 123-VANITY</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-mail-line mr-3"></i>
+                            <span>info@projectvanitymd.com</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="text-lg font-semibold mb-4">Business Hours</h5>
+                    <div class="space-y-2 text-gray-300">
+                        <div class="flex justify-between">
+                            <span>Monday - Friday</span>
+                            <span>9:00 AM - 7:00 PM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Saturday</span>
+                            <span>9:00 AM - 5:00 PM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Sunday</span>
+                            <span>10:00 AM - 4:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm">© 2024 Project Vanity MD. All rights reserved.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm">Privacy Policy</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm">Terms of Service</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm">Medical Disclaimers</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl max-w-2xl w-full max-h-screen overflow-y-auto">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-bold text-gray-900">Book Your Appointment</h3>
+                        <button onclick="hideBookingModal()" class="w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded-full">
+                            <i class="ri-close-line text-xl"></i>
+                        </button>
+                    </div>
+                    <div class="flex mt-4 space-x-2">
+                        <div class="step-indicator flex-1 h-2 bg-primary rounded"></div>
+                        <div class="step-indicator flex-1 h-2 bg-gray-200 rounded"></div>
+                        <div class="step-indicator flex-1 h-2 bg-gray-200 rounded"></div>
+                        <div class="step-indicator flex-1 h-2 bg-gray-200 rounded"></div>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="booking-step active" id="step1">
+                        <h4 class="text-xl font-semibold mb-4">Select Service</h4>
+                        <div class="grid grid-cols-1 gap-3">
+                            <label class="flex items-center p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer">
+                                <input type="radio" name="service" value="botox" class="sr-only">
+                                <div class="service-option w-full flex justify-between items-center">
+                                    <div>
+                                        <span class="font-medium">Botox Treatment</span>
+                                        <p class="text-sm text-gray-600">Starting from $350</p>
+                                    </div>
+                                    <div class="w-4 h-4 border-2 border-gray-300 rounded-full"></div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer">
+                                <input type="radio" name="service" value="fillers" class="sr-only">
+                                <div class="service-option w-full flex justify-between items-center">
+                                    <div>
+                                        <span class="font-medium">Dermal Fillers</span>
+                                        <p class="text-sm text-gray-600">Starting from $650</p>
+                                    </div>
+                                    <div class="w-4 h-4 border-2 border-gray-300 rounded-full"></div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer">
+                                <input type="radio" name="service" value="laser" class="sr-only">
+                                <div class="service-option w-full flex justify-between items-center">
+                                    <div>
+                                        <span class="font-medium">Laser Treatment</span>
+                                        <p class="text-sm text-gray-600">Starting from $450</p>
+                                    </div>
+                                    <div class="w-4 h-4 border-2 border-gray-300 rounded-full"></div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer">
+                                <input type="radio" name="service" value="consultation" class="sr-only">
+                                <div class="service-option w-full flex justify-between items-center">
+                                    <div>
+                                        <span class="font-medium">Initial Consultation</span>
+                                        <p class="text-sm text-gray-600">Complimentary</p>
+                                    </div>
+                                    <div class="w-4 h-4 border-2 border-gray-300 rounded-full"></div>
+                                </div>
+                            </label>
+                        </div>
+                        <button class="w-full mt-6 bg-primary text-white py-3 !rounded-button hover:bg-purple-700 transition-colors whitespace-nowrap" onclick="nextStep()">
+                            Continue
+                        </button>
+                    </div>
+                    
+                    <div class="booking-step" id="step2">
+                        <h4 class="text-xl font-semibold mb-4">Select Provider</h4>
+                        <div class="grid grid-cols-1 gap-3">
+                            <label class="flex items-center p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer">
+                                <input type="radio" name="provider" value="dr-johnson" class="sr-only">
+                                <div class="provider-option w-full flex justify-between items-center">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-semibold mr-4">
+                                            DJ
+                                        </div>
+                                        <div>
+                                            <span class="font-medium">Dr. Sarah Johnson</span>
+                                            <p class="text-sm text-gray-600">Board Certified Dermatologist</p>
+                                        </div>
+                                    </div>
+                                    <div class="w-4 h-4 border-2 border-gray-300 rounded-full"></div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer">
+                                <input type="radio" name="provider" value="dr-martinez" class="sr-only">
+                                <div class="provider-option w-full flex justify-between items-center">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-semibold mr-4">
+                                            AM
+                                        </div>
+                                        <div>
+                                            <span class="font-medium">Dr. Ana Martinez</span>
+                                            <p class="text-sm text-gray-600">Aesthetic Medicine Specialist</p>
+                                        </div>
+                                    </div>
+                                    <div class="w-4 h-4 border-2 border-gray-300 rounded-full"></div>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="flex space-x-4 mt-6">
+                            <button class="flex-1 border border-gray-300 text-gray-700 py-3 !rounded-button hover:bg-gray-50 transition-colors whitespace-nowrap" onclick="prevStep()">
+                                Back
+                            </button>
+                            <button class="flex-1 bg-primary text-white py-3 !rounded-button hover:bg-purple-700 transition-colors whitespace-nowrap" onclick="nextStep()">
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-step" id="step3">
+                        <h4 class="text-xl font-semibold mb-4">Select Date & Time</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Select Date</label>
+                                <input type="date" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" min="2024-10-29">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Available Times</label>
+                                <div class="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto">
+                                    <button class="time-slot p-2 border border-gray-300 rounded-lg hover:border-primary hover:bg-primary hover:text-white transition-all text-sm">9:00 AM</button>
+                                    <button class="time-slot p-2 border border-gray-300 rounded-lg hover:border-primary hover:bg-primary hover:text-white transition-all text-sm">10:00 AM</button>
+                                    <button class="time-slot p-2 border border-gray-300 rounded-lg hover:border-primary hover:bg-primary hover:text-white transition-all text-sm">11:00 AM</button>
+                                    <button class="time-slot p-2 border border-gray-300 rounded-lg hover:border-primary hover:bg-primary hover:text-white transition-all text-sm">1:00 PM</button>
+                                    <button class="time-slot p-2 border border-gray-300 rounded-lg hover:border-primary hover:bg-primary hover:text-white transition-all text-sm">2:00 PM</button>
+                                    <button class="time-slot p-2 border border-gray-300 rounded-lg hover:border-primary hover:bg-primary hover:text-white transition-all text-sm">3:00 PM</button>
+                                    <button class="time-slot p-2 border border-gray-300 rounded-lg hover:border-primary hover:bg-primary hover:text-white transition-all text-sm">4:00 PM</button>
+                                    <button class="time-slot p-2 border border-gray-300 rounded-lg hover:border-primary hover:bg-primary hover:text-white transition-all text-sm">5:00 PM</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4 mt-6">
+                            <button class="flex-1 border border-gray-300 text-gray-700 py-3 !rounded-button hover:bg-gray-50 transition-colors whitespace-nowrap" onclick="prevStep()">
+                                Back
+                            </button>
+                            <button class="flex-1 bg-primary text-white py-3 !rounded-button hover:bg-purple-700 transition-colors whitespace-nowrap" onclick="nextStep()">
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-step" id="step4">
+                        <h4 class="text-xl font-semibold mb-4">Your Information</h4>
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your first name">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your last name">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your email">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your phone number">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Special Requests or Notes</label>
+                                <textarea class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" rows="3" placeholder="Any special requests or medical conditions we should know about?"></textarea>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4 mt-6">
+                            <button class="flex-1 border border-gray-300 text-gray-700 py-3 !rounded-button hover:bg-gray-50 transition-colors whitespace-nowrap" onclick="prevStep()">
+                                Back
+                            </button>
+                            <button class="flex-1 bg-primary text-white py-3 !rounded-button hover:bg-purple-700 transition-colors whitespace-nowrap" onclick="confirmBooking()">
+                                Confirm Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script id="mobile-menu-script">
+        function toggleMobileMenu() {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            mobileMenu.classList.toggle('active');
+        }
+    </script>
+
+    <script id="testimonial-carousel-script">
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial-card');
+        const dots = document.querySelectorAll('.testimonial-dot');
+
+        function showTestimonial(index) {
+            testimonials.forEach((testimonial, i) => {
+                testimonial.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('bg-primary', i === index);
+                dot.classList.toggle('bg-gray-300', i !== index);
+            });
+            currentTestimonial = index;
+        }
+
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+    </script>
+
+    <script id="booking-modal-script">
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function showBookingModal() {
+            document.getElementById('bookingModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            resetBookingForm();
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep++;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                updateStepIndicators();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                updateStepIndicators();
+            }
+        }
+
+        function updateStepIndicators() {
+            const indicators = document.querySelectorAll('.step-indicator');
+            indicators.forEach((indicator, index) => {
+                if (index < currentStep) {
+                    indicator.classList.add('bg-primary');
+                    indicator.classList.remove('bg-gray-200');
+                } else {
+                    indicator.classList.remove('bg-primary');
+                    indicator.classList.add('bg-gray-200');
+                }
+            });
+        }
+
+        function resetBookingForm() {
+            currentStep = 1;
+            document.querySelectorAll('.booking-step').forEach(step => step.classList.remove('active'));
+            document.getElementById('step1').classList.add('active');
+            updateStepIndicators();
+            document.querySelectorAll('input[type="radio"]').forEach(input => input.checked = false);
+            document.querySelectorAll('.service-option, .provider-option').forEach(option => {
+                const circle = option.querySelector('.w-4.h-4');
+                circle.classList.remove('bg-primary', 'border-primary');
+                circle.classList.add('border-gray-300');
+            });
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('bg-primary', 'text-white', 'border-primary');
+                slot.classList.add('border-gray-300');
+            });
+        }
+
+        function confirmBooking() {
+            alert('Booking confirmed! You will receive a confirmation email shortly.');
+            hideBookingModal();
+        }
+
+        function scrollToServices() {
+            document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('input[name="service"]').forEach(input => {
+                input.addEventListener('change', function() {
+                    document.querySelectorAll('.service-option').forEach(option => {
+                        const circle = option.querySelector('.w-4.h-4');
+                        circle.classList.remove('bg-primary', 'border-primary');
+                        circle.classList.add('border-gray-300');
+                    });
+                    if (this.checked) {
+                        const circle = this.parentElement.querySelector('.w-4.h-4');
+                        circle.classList.add('bg-primary', 'border-primary');
+                        circle.classList.remove('border-gray-300');
+                    }
+                });
+            });
+
+            document.querySelectorAll('input[name="provider"]').forEach(input => {
+                input.addEventListener('change', function() {
+                    document.querySelectorAll('.provider-option').forEach(option => {
+                        const circle = option.querySelector('.w-4.h-4');
+                        circle.classList.remove('bg-primary', 'border-primary');
+                        circle.classList.add('border-gray-300');
+                    });
+                    if (this.checked) {
+                        const circle = this.parentElement.querySelector('.w-4.h-4');
+                        circle.classList.add('bg-primary', 'border-primary');
+                        circle.classList.remove('border-gray-300');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.addEventListener('click', function() {
+                    document.querySelectorAll('.time-slot').forEach(s => {
+                        s.classList.remove('bg-primary', 'text-white', 'border-primary');
+                        s.classList.add('border-gray-300');
+                    });
+                    this.classList.add('bg-primary', 'text-white', 'border-primary');
+                    this.classList.remove('border-gray-300');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
